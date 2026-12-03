@@ -62,3 +62,30 @@
   retries: "{{ ceph_mon_check_retry | default(120) }}"
   delay: 3
   changed_when: false
+
+- name: Enforce msgr2 secure mode in cluster configuration
+  when: ceph_mon_msgr2_secure | bool
+  delegate_to: "{{ _ceph_mon_bootstrap_node }}"
+  run_once: true
+  block:
+    - name: Read current msgr2 mode settings
+      ansible.builtin.command:
+        cmd: "cephadm shell -- ceph config get global {{ item }}"
+      register: _ceph_mon_msgr2_current
+      changed_when: false
+      loop:
+        - ms_cluster_mode
+        - ms_service_mode
+        - ms_client_mode
+        - ms_mon_cluster_mode
+        - ms_mon_service_mode
+        - ms_mon_client_mode
+
+    - name: Set msgr2 mode to secure
+      ansible.builtin.command:
+        cmd: "cephadm shell -- ceph config set global {{ item.item }} secure"
+      when: item.stdout | trim != 'secure'
+      changed_when: true
+      loop: "{{ _ceph_mon_msgr2_current.results }}"
+      loop_control:
+        label: "{{ item.item }}"

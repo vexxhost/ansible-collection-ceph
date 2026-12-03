@@ -95,3 +95,28 @@
               - (_legacy_key_info.stdout | from_json)[0].key is defined
               - (_legacy_key_info.stdout | from_json)[0].caps.mon == 'allow r'
               - (_legacy_key_info.stdout | from_json)[0].caps.osd == 'allow rwx pool=test-pool'
+
+        - name: Verify msgr2 secure mode settings when enabled
+          when: ceph_msgr2_secure | default(false) | bool
+          block:
+            - name: Read msgr2 mode settings from cluster configuration
+              ansible.builtin.command:
+                cmd: "cephadm shell -- ceph config get global {{ item }}"
+              register: _msgr2_modes
+              changed_when: false
+              loop:
+                - ms_cluster_mode
+                - ms_service_mode
+                - ms_client_mode
+                - ms_mon_cluster_mode
+                - ms_mon_service_mode
+                - ms_mon_client_mode
+
+            - name: Assert all msgr2 modes are set to secure
+              ansible.builtin.assert:
+                that:
+                  - item.stdout | trim == 'secure'
+                fail_msg: "Expected {{ item.item }} to be 'secure', got '{{ item.stdout | trim }}'"
+              loop: "{{ _msgr2_modes.results }}"
+              loop_control:
+                label: "{{ item.item }}"
