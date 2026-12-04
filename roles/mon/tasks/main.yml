@@ -68,11 +68,21 @@
   delegate_to: "{{ _ceph_mon_bootstrap_node }}"
   run_once: true
   block:
-    - name: Read current msgr2 mode settings
+    - name: Read current Ceph cluster configuration
       ansible.builtin.command:
-        cmd: "cephadm shell -- ceph config get global {{ item }}"
-      register: _ceph_mon_msgr2_current
+        cmd: cephadm shell -- ceph config dump --format json
+      register: _ceph_mon_config_dump
       changed_when: false
+
+    - name: Set msgr2 mode to secure
+      ansible.builtin.command:
+        cmd: "cephadm shell -- ceph config set global {{ item }} secure"
+      when: >-
+        (_ceph_mon_config_dump.stdout | from_json
+         | selectattr('section', 'equalto', 'global')
+         | selectattr('name', 'equalto', item)
+         | map(attribute='value') | first | default('')) != 'secure'
+      changed_when: true
       loop:
         - ms_cluster_mode
         - ms_service_mode
@@ -80,12 +90,3 @@
         - ms_mon_cluster_mode
         - ms_mon_service_mode
         - ms_mon_client_mode
-
-    - name: Set msgr2 mode to secure
-      ansible.builtin.command:
-        cmd: "cephadm shell -- ceph config set global {{ item.item }} secure"
-      when: item.stdout | trim != 'secure'
-      changed_when: true
-      loop: "{{ _ceph_mon_msgr2_current.results }}"
-      loop_control:
-        label: "{{ item.item }}"

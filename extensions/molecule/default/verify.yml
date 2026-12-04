@@ -99,11 +99,21 @@
         - name: Verify msgr2 secure mode settings when enabled
           when: ceph_msgr2_secure | default(false) | bool
           block:
-            - name: Read msgr2 mode settings from cluster configuration
+            - name: Dump Ceph cluster configuration
               ansible.builtin.command:
-                cmd: "cephadm shell -- ceph config get global {{ item }}"
-              register: _msgr2_modes
+                cmd: cephadm shell -- ceph config dump --format json
+              register: _ceph_config_dump
               changed_when: false
+
+            - name: Assert all msgr2 modes are set to secure
+              ansible.builtin.assert:
+                that:
+                  - >-
+                    (_ceph_config_dump.stdout | from_json
+                     | selectattr('section', 'equalto', 'global')
+                     | selectattr('name', 'equalto', item)
+                     | map(attribute='value') | first | default('')) == 'secure'
+                fail_msg: "Expected global {{ item }} to be 'secure'"
               loop:
                 - ms_cluster_mode
                 - ms_service_mode
@@ -111,12 +121,3 @@
                 - ms_mon_cluster_mode
                 - ms_mon_service_mode
                 - ms_mon_client_mode
-
-            - name: Assert all msgr2 modes are set to secure
-              ansible.builtin.assert:
-                that:
-                  - item.stdout | trim == 'secure'
-                fail_msg: "Expected {{ item.item }} to be 'secure', got '{{ item.stdout | trim }}'"
-              loop: "{{ _msgr2_modes.results }}"
-              loop_control:
-                label: "{{ item.item }}"
