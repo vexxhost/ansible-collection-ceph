@@ -36,3 +36,9 @@ ceph_mon_cluster_network: "{{ ceph_cluster_network | default(ceph_mon_public_net
 #
 # See: https://github.com/vexxhost/ansible-collection-ceph/issues/82
 ceph_mon_bootstrap_skip_mon_network: false
+
+# Enable msgr2 wire encryption (secure mode) for monitor, cluster, service, and
+# client traffic. Ceph msgr2.1 secure mode uses symmetric AES-GCM authenticated
+# via CephX, providing quantum-resistant wire confidentiality.
+ceph_msgr2_secure: false
+ceph_mon_msgr2_secure: "{{ ceph_msgr2_secure }}"

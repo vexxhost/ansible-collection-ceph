@@ -94,6 +94,8 @@
     name: ansible-collection-ceph-molecule-ha-ubuntu-noble
     parent: ansible-collection-ceph-molecule
     nodeset: ansible-collection-ceph-ha-ubuntu-noble
+    vars:
+      ceph_msgr2_secure: true
 
 - project:
     merge-mode: squash-merge
