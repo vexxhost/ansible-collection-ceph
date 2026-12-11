@@ -1,13 +1,20 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version == '3.12.*'",
+    "python_full_version < '3.12'",
+]
 
 [[package]]
 name = "ansible-collection-ceph"
-version = "3.2.0"
+version = "4.2.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "ansible-core" },
+    { name = "ansible-core", version = "2.19.15", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "ansible-core", version = "2.21.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "ansible-core", version = "2.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "docker-image-py" },
     { name = "jmespath" },
     { name = "netaddr" },
@@ -42,7 +49,9 @@ name = "ansible-compat"
 version = "25.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ansible-core" },
+    { name = "ansible-core", version = "2.19.15", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "ansible-core", version = "2.21.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "ansible-core", version = "2.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "jsonschema" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -55,8 +64,11 @@ wheels = [
 
 [[package]]
 name = "ansible-core"
-version = "2.18.6"
+version = "2.19.15"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.12'",
+]
 dependencies = [
     { name = "cryptography" },
     { name = "jinja2" },
@@ -64,9 +76,47 @@ dependencies = [
     { name = "pyyaml" },
     { name = "resolvelib" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/1e/c5d52171ae2b86689e3ef9e4f578c605a7f53a862d1e9fe8c254deb75fe1/ansible_core-2.18.6.tar.gz", hash = "sha256:25bb20ce1516a1b7307831b263cef684043b3720711466bd9d4164e5fd576557", size = 3088072, upload-time = "2025-05-19T16:59:59.234Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/ed/919710271c8e4f6ecf0760f3994aee36be2668b29df0214a44ecdeb14075/ansible_core-2.19.15.tar.gz", hash = "sha256:05fa7f0730199b8e0dd9204f258075992143bd51dae71f68965b832a50d422fe", size = 3434021, upload-time = "2026-11-02T17:12:02.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/48/b7/2ca5a126486a5323dde87cc43b207e926f3f3bce0b5758395308de3f146d/ansible_core-2.18.6-py3-none-any.whl", hash = "sha256:12a34749a7b20f0f1536bd3e3b2e137341867e4642e351273e96647161f595c0", size = 2208798, upload-time = "2025-05-19T16:59:57.372Z" },
+    { url = "https://files.pythonhosted.org/packages/21/2d/3ac042e1220d85aca4c8db87793131689abf12c7ac7a5b8ee44418e03baf/ansible_core-2.19.15-py3-none-any.whl", hash = "sha256:076385c72c2a9f721b9f293e9c3cfac8106d7e130d17aadce6952634db50ffff", size = 2427065, upload-time = "2026-11-02T17:12:00.252Z" },
+]
+
+[[package]]
+name = "ansible-core"
+version = "2.21.7"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version == '3.12.*'",
+]
+dependencies = [
+    { name = "cryptography" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pyyaml" },
+    { name = "resolvelib" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fa/20/53fea2e485ba90826c7bae400ce764a88c94fda06b756c599250e8d2e9d7/ansible_core-2.21.7.tar.gz", hash = "sha256:59befcde2782d45f69a47bee3d4451aa4d919be3fc83e97a4c4a334db62c6337", size = 3408375, upload-time = "2026-11-30T18:57:23.339Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/37/37/e4b8da68b1527620da53d53f5b7ce07b2fd694429a5a6aecd76b8ed95dde/ansible_core-2.21.7-py3-none-any.whl", hash = "sha256:82ceaded82b8a4de1b7a76c3eb04014b99c009bb85c5f07c0288ab58fbdb719e", size = 2448553, upload-time = "2026-11-30T18:57:21.545Z" },
+]
+
+[[package]]
+name = "ansible-core"
+version = "2.22.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+]
+dependencies = [
+    { name = "cryptography" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pyyaml" },
+    { name = "resolvelib" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a0/ab/738458619153c2bd32a8d1c6da68530c1092151a3016f0879ea34998644a/ansible_core-2.22.1.tar.gz", hash = "sha256:6e6d1a811f23e811b3279ffc18d856a885647402f60d342276885ba9d5e70475", size = 3484760, upload-time = "2026-11-30T18:59:32.856Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/75/51/ec2ef298431b275eb26f206f71a2b8cb1bb43e83649cdbc1f6ef7ad3f459/ansible_core-2.22.1-py3-none-any.whl", hash = "sha256:12faa3d9d61e4334bc8b38be6bb896196feafd240778c119f31e901329a79b59", size = 2478965, upload-time = "2026-11-30T18:59:31.362Z" },
 ]
 
 [[package]]
@@ -359,7 +409,9 @@ version = "26.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-compat" },
-    { name = "ansible-core" },
+    { name = "ansible-core", version = "2.19.15", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "ansible-core", version = "2.21.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version == '3.12.*'" },
+    { name = "ansible-core", version = "2.22.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "click" },
     { name = "enrich" },
     { name = "jinja2" },
