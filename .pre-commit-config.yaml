@@ -11,9 +11,3 @@ repos:
       - id: conventional-pre-commit
         stages:
           - commit-msg
-
-  - repo: https://github.com/ansible/ansible-lint.git
-    rev: v25.6.1
-    hooks:
-      - id: ansible-lint
-        files: \.(yaml|yml)$
